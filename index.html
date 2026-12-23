@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="DRIVE FUND — личная копилка на автомобиль">
+  <title>DRIVE FUND</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DRIVE FUND">
+        <span class="brand-mark">D</span>
+        <span>DRIVE<span class="brand-light">FUND</span><small>ТВОЯ ЦЕЛЬ. ТВОЙ МАРШРУТ.</small></span>
+      </a>
+      <button class="icon-btn" id="settingsBtn" aria-label="Настройки" title="Настройки">⚙</button>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> МОЯ ГЛАВНАЯ ЦЕЛЬ</div>
+          <div class="car-title-row">
+            <div>
+              <h1 id="goalName">Chevrolet Cruze</h1>
+              <p class="muted" id="goalSubtitle">Путь к собственной машине начинается здесь</p>
+            </div>
+            <button class="edit-btn" id="editGoalBtn">Изменить цель ↗</button>
+          </div>
+          <div class="hero-bottom">
+            <div>
+              <div class="muted small">УЖЕ НАКОПЛЕНО</div>
+              <div class="big-amount" id="savedAmount">0 ₽</div>
+            </div>
+            <div class="target-amount">
+              <div class="muted small">ЦЕЛЬ</div>
+              <strong id="targetAmount">500 000 ₽</strong>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta"><strong id="progressPercent">0% выполнено</strong><span id="remainingAmount">Осталось 500 000 ₽</span></div>
+        </div>
+        <div class="car-art" aria-hidden="true">
+          <div class="car-glow"></div>
+          <svg viewBox="0 0 520 230" role="img" aria-label="Силуэт автомобиля">
+            <path d="M66 145 94 111q13-17 42-23l71-12 44-42q13-12 34-12h70q26 0 43 20l39 44 31 9q20 6 25 26l7 31q2 13-13 17l-26 5H77l-23-8q-10-4-7-15l8-21q3-10 11-15Z" fill="#26332d"/>
+            <path d="m219 80 43-42q8-8 24-8h66q18 0 31 15l34 39Z" fill="#dbe7dc"/>
+            <path d="m211 83 48-46M390 83l-5-38" stroke="#f8fff8" stroke-width="4" opacity=".8"/>
+            <path d="M83 135h355" stroke="#9cad9d" stroke-width="4" opacity=".6"/>
+            <path d="M49 148h34m350 0h38" stroke="#c7ed9b" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="142" cy="164" r="32" fill="#111a15"/><circle cx="142" cy="164" r="17" fill="#c6d2c7"/><circle cx="142" cy="164" r="7" fill="#65736a"/>
+            <circle cx="394" cy="164" r="32" fill="#111a15"/><circle cx="394" cy="164" r="17" fill="#c6d2c7"/><circle cx="394" cy="164" r="7" fill="#65736a"/>
+          </svg>
+          <span class="car-caption">YOUR NEXT CHAPTER</span>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon green">↗</div><span class="muted small">ВНЕСЕНО В ЭТОМ МЕСЯЦЕ</span>
+          <strong id="monthTotal">0 ₽</strong><small class="stat-note">Твой прогресс за месяц</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon cream">◷</div><span class="muted small">ПРИМЕРНО ДО ЦЕЛИ</span>
+          <strong id="etaValue">—</strong><small class="stat-note" id="etaNote">Добавь пополнение для прогноза</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon cream">⌁</div><span class="muted small">СРЕДНЕЕ ЗА МЕСЯЦ</span>
+          <strong id="averageValue">0 ₽</strong><small class="stat-note">По истории пополнений</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel activity-panel">
+          <div class="section-head">
+            <div><div class="eyebrow">ДВИЖЕНИЕ К ЦЕЛИ</div><h2>История операций</h2></div>
+            <button class="text-btn" id="addBtn">＋ Добавить</button>
+          </div>
+          <div id="transactions" class="transactions">
+            <div class="empty-state"><span>＋</span><strong>Пока нет операций</strong><p>Добавь первое пополнение — и здесь появится история твоего пути.</p></div>
+          </div>
+        </div>
+        <aside class="side-column">
+          <div class="panel plan-panel">
+            <div class="eyebrow">ТВОЙ МАРШРУТ</div><h2>План накоплений</h2>
+            <p class="muted">Узнай, сколько откладывать, чтобы прийти к цели вовремя.</p>
+            <label for="monthlyPlan">План в месяц</label>
+            <div class="plan-input"><input id="monthlyPlan" type="number" min="1" step="500" value="10000"><span>₽ / мес.</span></div>
+            <div class="plan-result"><span>Ориентировочно накопишь</span><strong id="planEta">—</strong></div>
+          </div>
+          <div class="milestone panel">
+            <div class="milestone-top"><span class="eyebrow">СЛЕДУЮЩИЙ РУБЕЖ</span><span class="flag">🏁</span></div>
+            <h2 id="nextMilestone">Первые 10 000 ₽</h2>
+            <p class="muted" id="milestoneText">Каждое пополнение приближает тебя к цели.</p>
+            <div class="mini-track"><div id="milestoneFill"></div></div>
+          </div>
+        </aside>
+      </section>
+      <footer>DRIVE FUND <span>·</span> Твои накопления хранятся на этом устройстве</footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog" class="modal">
+    <form method="dialog" id="transactionForm">
+      <button class="close-btn" value="cancel" aria-label="Закрыть">×</button>
+      <div class="eyebrow">НОВАЯ ОПЕРАЦИЯ</div><h2>Пополнение копилки</h2>
+      <label for="transactionAmount">Сумма, ₽</label>
+      <input id="transactionAmount" type="number" min="1" step="1" placeholder="Например, 5 000" required>
+      <label for="transactionNote">Комментарий</label>
+      <input id="transactionNote" type="text" maxlength="70" placeholder="Например, смена в субботу">
+      <label for="transactionDate">Дата</label>
+      <input id="transactionDate" type="date" required>
+      <button class="primary-btn" id="saveTransaction" value="default">Добавить в копилку</button>
+    </form>
+  </dialog>
+
+  <dialog id="goalDialog" class="modal">
+    <form method="dialog" id="goalForm">
+      <button class="close-btn" value="cancel" aria-label="Закрыть">×</button>
+      <div class="eyebrow">НАСТРОЙКА МЕЧТЫ</div><h2>Твоя цель</h2>
+      <label for="newGoalName">Название автомобиля</label>
+      <input id="newGoalName" maxlength="45" placeholder="Например, Chevrolet Cruze" required>
+      <label for="newGoalTarget">Сколько нужно накопить, ₽</label>
+      <input id="newGoalTarget" type="number" min="1" step="1000" required>
+      <label for="newGoalSubtitle">Подпись (необязательно)</label>
+      <input id="newGoalSubtitle" maxlength="70" placeholder="Например, первая собственная машина">
+      <p class="hint">Изменение цели не удалит историю твоих пополнений.</p>
+      <button class="primary-btn" value="default">Сохранить цель</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog">
+      <button class="close-btn" value="cancel" aria-label="Закрыть">×</button>
+      <div class="eyebrow">DRIVE FUND</div><h2>Настройки и данные</h2>
+      <p class="muted">Данные сохраняются локально в браузере на этом устройстве.</p>
+      <button type="button" class="secondary-btn" id="exportBtn">Скачать резервную копию</button>
+      <button type="button" class="secondary-btn" id="importBtn">Импортировать копию</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button type="button" class="danger-btn" id="resetBtn">Сбросить все данные</button>
+      <p class="hint">Важно: очистка данных браузера может удалить копилку. Периодически сохраняй резервную копию.</p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
